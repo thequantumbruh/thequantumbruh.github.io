@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Temiloluwa Falade</title>
+<meta name="claude:search" content="A minimal personal site and blog for a computer engineering student who builds language models. Three tabs: About, Blog and Achievements. Blog posts and achievements are dated rows with softly coloured title boxes that can be filtered by category, set in a serif face on white or near-black, over a slowly drifting background of connected dots that move away from the mouse. Hovering a post draws a curved line to a short italic summary of it. Also called a developer blog, personal homepage or portfolio.">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#e0e0e0);--soft:light-dark(#52525b,#a3a3a3);--faint:light-dark(#949494,#7a7a7a);--line:light-dark(#e0e0e0,#3b3d3e);--code:light-dark(#f5f5f5,#242424);--bullet:light-dark(#b8b8b8,#5a5a5a);--note:light-dark(#71717a,#8a8a8a);
+--blue:59,130,246;--amber:245,158,11;--purple:139,92,246}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scrollbar-gutter:stable}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Times,serif;overflow-x:clip}
+a{color:var(--soft);text-decoration:none;border-bottom:.1em solid color-mix(in srgb,var(--soft) 45%,transparent);transition:color .3s,border-color .3s}
+a:hover{color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:2px solid rgb(var(--blue));outline-offset:3px}
+[hidden]{display:none!important}.c1{--c:var(--blue)}.c2{--c:var(--amber)}.c3{--c:var(--purple)}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:48px 20px 80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bgp" aria-hidden="true"></canvas>
+<style>
+#bgp{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;--dot:light-dark(#b4b4bc,#7c7c84)}
+header,main,footer{position:relative;z-index:1}header{z-index:3}
+header{position:relative;display:flex;justify-content:center;align-items:flex-start;height:96px;padding-top:28px}
+.me,.me:hover{position:absolute;left:2rem;top:30px;display:flex;align-items:center;gap:.55rem;font-size:19px;color:var(--soft);border:0;opacity:.9}.me:hover{opacity:1;color:var(--ink)}
+.me img{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block}
+nav{text-align:center}nav::after{content:'';display:block;width:240px;height:1px;background:var(--line);margin:.9rem auto 0}
+nav a{position:relative;display:inline-block;margin:0 1.1rem;font-size:17px;color:var(--soft);border:0;padding:4px 0}
+nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+.social{position:absolute;right:2rem;top:30px;display:flex;gap:1.2rem}.social a{border:0;font-size:19px;opacity:.85;display:grid;place-items:center;min-width:28px;min-height:28px}.social a:hover{opacity:1}
+.burger{display:none}.menu{display:contents}
+@media(max-width:768px){
+header{height:62px;padding:0;border-bottom:1px solid var(--line)}.me,.me:hover{left:1rem;top:18px;font-size:18px}
+.burger{display:block;position:absolute;right:.5rem;top:6px;width:48px;height:48px;padding:13px;border:0;background:none;cursor:pointer}
+.burger span{display:block;height:2px;margin:5px 0;background:var(--soft);transition:transform .3s,opacity .3s}
+.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.open .burger span:nth-child(2){opacity:0}.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu{display:none}
+.open .menu{display:block;position:absolute;top:62px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 18px rgba(0,0,0,.14);padding:.4rem 0 .3rem}
+.open nav::after{display:none}.open nav a{display:block;margin:0;padding:.8rem 2rem;font-size:17px}.open nav a::after{display:none}
+.open .social{position:static;justify-content:center;gap:1.4rem;margin:.4rem 1.5rem 0;padding:.5rem 0;border-top:1px solid var(--line)}
+.open .social a{min-width:44px;min-height:44px}
+main{padding-top:36px}}
+</style>
+<header id="hd">
+  <a class="me" href="#about"><img src="icon.png" alt="" width="28" height="28">Temiloluwa Falade</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+  <nav aria-label="Main"><a href="#about">About</a><a href="#blog">Blog</a><a href="#achievements">Achievements</a></nav>
+  <div class="social" id="links"></div>
+  </div>
+</header>
+<main>
+<style>
+.list{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px}
+.key{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-top:6px}
+.key button{display:flex;align-items:center;gap:14px;min-height:44px;padding:0;border:0;background:none;color:var(--soft);font:16px Spectral,serif;cursor:pointer;text-align:left}
+.key button:hover,.key [aria-pressed=true]{color:var(--ink)}
+.key i{flex:none;width:20px;height:20px;border:1px solid rgba(var(--c),.55);background:rgba(var(--c),.22)}.key [aria-pressed=true] i{background:rgba(var(--c),.7)}
+.list ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.list li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;align-items:start}
+.list time,.list .when{color:var(--faint);font-size:15px;padding-top:9px}
+.t,.t:hover{display:inline-block;padding:6px 10px;font-size:19px;line-height:1.5;color:var(--ink);border:0;background:rgba(var(--c),.12)}
+a.t{transition:background .2s}a.t:hover{background:rgba(var(--c),.24)}
+.draft .t{background:none;outline:1px dashed rgba(var(--c),.5);outline-offset:-1px;color:var(--faint)}
+.list p{margin:8px 10px 0;color:var(--soft);font-size:16px;max-width:60ch}
+@media(max-width:768px){.list{grid-template-columns:minmax(0,1fr);gap:24px}.key{flex-direction:row;flex-wrap:wrap;gap:0 22px;padding:0}.key button{gap:9px}}
+@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}.list time,.list .when{padding:0}.t{font-size:18px}.list p{margin-left:0}}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#v-blog{position:relative}
+#l-blog .d{font-style:italic;color:var(--note)}
+#note{display:none;position:absolute;inset:0;pointer-events:none}
+#note svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .2s}
+#note path{fill:none;stroke:var(--note);stroke-width:1;transition:stroke-dashoffset .45s ease-out}
+#note p{position:absolute;margin:0;font:italic 17px/1.7 Spectral,Times,serif;color:var(--note);opacity:0;transition:opacity .2s}
+#note.on svg,#note.on p{opacity:1}#note.on p{animation:noteIn .35s ease-out}
+@keyframes noteIn{from{opacity:0;transform:translateX(-6px)}}
+@media (hover:hover) and (pointer:fine) and (min-width:1200px){
+main{max-width:1240px}
+.list{grid-template-columns:140px minmax(0,600px);gap:36px}.list li{grid-template-columns:110px minmax(0,1fr)}
+#note{display:block}
+#l-blog .d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+}
+</style>
+<section id="v-blog"><h1 class="sr">Blog</h1><div class="list"><div class="key" id="k-blog" role="group" aria-label="Filter posts"></div><ol id="l-blog"></ol></div><div id="note" aria-hidden="true"><svg><path id="note-p"></path></svg><p id="note-t"></p></div></section>
+<section id="v-achievements" hidden><h1 class="sr">Achievements</h1><div class="list"><div class="key" id="k-ach" role="group" aria-label="Filter achievements"></div><ol id="l-ach"></ol></div></section>
+<style>
+.about{max-width:650px;margin:0 auto}.about p{margin:0 0 16px}
+.about ul{list-style:none;padding:0;margin:0 0 18px}.about li{position:relative;padding-left:1.2em;margin-bottom:.45em}
+.about li::before{content:"•";position:absolute;left:0;top:-.08em;font-size:26px;line-height:1;color:var(--bullet)}
+</style>
+<section id="v-about" hidden><div class="about">
+  <p>hi! i'm temi</p>
+  <p>i'm a computer engineering student at the <a href="https://unilag.edu.ng">university of lagos</a>. i want to understand language models from the inside: how they're trained, how they're served efficiently, and how to put them to work on real problems.</p>
+  <p>here's what i'm doing right now:</p>
+  <ul>
+    <li>pretraining a dense transformer and a mixture-of-experts model from scratch in pytorch, to compare what each costs to train (<a href="https://github.com/thequantumbruh/TPT">tpt</a>)</li>
+    <li>learning cuda and retrieval-augmented generation</li>
+    <li>tutoring machine learning as a volunteer at data community unilag</li>
+  </ul>
+  <p>above all, i believe in God.</p>
+  <p>here are some things i love:</p>
+  <ul>
+    <li>codeforces in my spare time</li>
+    <li>playing soccer</li>
+    <li>efootball</li>
+  </ul>
+  <p>i write about what i build and what i get wrong on the <a href="#blog">blog</a>.</p>
+  <p>i'm happy to hear from people. <a href="mailto:thequantumbro@gmail.com">email me</a> at thequantumbro@gmail.com.</p>
+</div></section>
+<style>
+article{max-width:680px;margin:0 auto}article h1{font-size:clamp(30px,5vw,40px);line-height:1.15;font-weight:500;margin:8px 0 26px;text-wrap:balance}
+article h2{font-size:25px;font-weight:500;line-height:1.25;margin:38px 0 12px}article h3{font-size:20px;font-weight:500;margin:28px 0 8px}
+article .back{display:inline-block;margin:6px 0 16px}article .meta{color:var(--faint);margin:0}
+article img{max-width:100%;height:auto}code{background:var(--code);padding:2px 5px;border-radius:4px;font:.85em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--code);padding:16px;border-radius:8px;overflow-x:auto}pre code{padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:24px 0;padding:5px 20px;font-style:italic;background:var(--code);border-left:2px solid var(--line);border-radius:8px}
+article ul{list-style:none;padding:0}article ul>li{position:relative;padding-left:1.2em;margin-bottom:.5em}article ul>li::before{content:"•";position:absolute;left:0;top:-.08em;font-size:26px;line-height:1;color:var(--bullet)}
+article ol>li{margin-bottom:.6em}article ol>li::marker{color:var(--faint)}
+article table{display:block;overflow-x:auto;border-collapse:collapse}article th,article td{text-align:left;padding:8px 20px 8px 0;border-bottom:1px solid var(--line)}
+footer{display:flex;justify-content:center;padding:24px 20px 32px;font-size:15px}
+</style>
+<article id="v-post" hidden><a class="back" href="#blog">Back to all posts</a><p class="meta" id="p-meta"></p><h1 id="p-title"></h1><div id="p-body"></div></article>
+</main>
+<footer><a href="#about">Home</a></footer>
+<script src="marked.min.js"></script>
+<script src="content.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), {links,posts,achievements,postTypes,achievementTypes}=SITE;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const icons={github:'fa-brands fa-github',linkedin:'fa-brands fa-linkedin-in',email:'fa-regular fa-envelope',x:'fa-brands fa-x-twitter'};
+$('links').innerHTML=Object.entries(links).filter(([,u])=>u).map(([k,u])=>`<a href="${esc(u)}" aria-label="${k}" title="${k}"><i class="${icons[k]||'fa-solid fa-link'}" aria-hidden="true"></i></a>`).join('');
+const hd=$('hd'),bg=$('burger');
+const shut=()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false)};
+bg.onclick=e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!hd.contains(e.target)||e.target.closest('nav a'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){shut();bg.focus()}});
+const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?`${+m[2]}-${m[3]}-${m[1]}`:d};
+function list(items,types,ol,key,row){
+  let on='';
+  const draw=()=>{
+    $(key).innerHTML=types.map((t,i)=>`<button class="c${i+1}" data-t="${esc(t)}" aria-pressed="${on===t}"><i></i>${esc(t)}</button>`).join('');
+    const show=items.filter(x=>!on||x.type===on);
+    $(ol).innerHTML=show.map(x=>row(x,'c'+(types.indexOf(x.type)+1))).join('')||`<li><span class="when"></span><p>Nothing here yet.</p></li>`;
+  };
+  $(key).onclick=e=>{const b=e.target.closest('button');if(!b)return;on=on===b.dataset.t?'':b.dataset.t;draw();$(key).querySelector(`[data-t="${CSS.escape(b.dataset.t)}"]`).focus()};
+  draw();
+}
+const dsc=p=>p.desc?`<p class="d">${esc(p.desc)}</p>`:'';
+list(posts,postTypes,'l-blog','k-blog',(p,c)=>p.date
+  ?`<li class="${c}" data-s="${esc(p.slug)}"><time datetime="${esc(p.date)}">${esc(day(p.date))}</time><div><a class="t" href="#${esc(p.slug)}">${esc(p.title)}</a>${dsc(p)}</div></li>`
+  :`<li class="${c} draft" data-s="${esc(p.slug)}"><span class="when">Drafting</span><div><span class="t">${esc(p.title)}</span>${dsc(p)}</div></li>`);
+list(achievements,achievementTypes,'l-ach','k-ach',(a,c)=>`<li class="${c}"><span class="when">${esc(a.date)}</span><div>${a.link?`<a class="t" href="${esc(a.link)}">${esc(a.title)}</a>`:`<span class="t">${esc(a.title)}</span>`}<p>${esc(a.text)}</p></div></li>`);
+
+const note=$('note'),nt=$('note-t'),np=$('note-p'),wide=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1200px)');
+let cur=null;
+function hideNote(){cur=null;note.classList.remove('on')}
+function showNote(li){
+  if(!wide.matches||li===cur)return;
+  const p=posts.find(x=>x.slug===li.dataset.s);
+  if(!p||!p.desc)return hideNote();
+  const sec=$('v-blog').getBoundingClientRect(),ol=$('l-blog').getBoundingClientRect(),box=li.querySelector('.t').getBoundingClientRect();
+  const L=ol.right-sec.left+90,w=Math.min(400,document.documentElement.clientWidth-32-sec.left-L);
+  if(w<200)return hideNote();
+  cur=li;nt.style.width=w+'px';nt.textContent=p.desc;
+  const h=nt.offsetHeight,y0=box.top+box.height/2-sec.top,cy=Math.max(h/2,y0-110);
+  nt.style.left=L+'px';nt.style.top=cy-h/2+'px';
+  const x0=box.right-sec.left+12,xs=Math.max(x0,ol.right-sec.left+8),x1=L-16,k=(x1-xs)*.55;
+  np.setAttribute('d',`M${x0} ${y0}${xs>x0?' H'+xs:''} C${xs+k} ${y0} ${x1-k} ${cy} ${x1} ${cy}`);
+  const len=np.getTotalLength();
+  note.classList.remove('on');np.style.transition='none';np.style.strokeDasharray=len;np.style.strokeDashoffset=len;
+  void note.offsetWidth;np.style.transition='';np.style.strokeDashoffset=0;note.classList.add('on');
+}
+const lb=$('l-blog');
+lb.addEventListener('mouseover',e=>{const li=e.target.closest('li[data-s]');if(li)showNote(li)});
+lb.addEventListener('mouseleave',hideNote);
+lb.addEventListener('focusin',e=>{const li=e.target.closest('li[data-s]');if(li)showNote(li)});
+lb.addEventListener('focusout',hideNote);
+$('k-blog').addEventListener('click',hideNote);
+addEventListener('resize',hideNote);addEventListener('hashchange',hideNote);
+async function open(p){
+  $('p-title').textContent=p.title;$('p-meta').textContent=day(p.date)+', '+p.type;$('p-body').textContent='Loading…';
+  let html;
+  try{const r=await fetch('posts/'+p.slug+'.md');if(!r.ok)throw 0;html=marked.parse(await r.text())}
+  catch{html='<p>This post could not be loaded. Check your connection and reload the page.</p>'}
+  if(location.hash.slice(1)===p.slug)$('p-body').innerHTML=html;
+}
+let first=true;
+function route(){
+  const h=location.hash.slice(1),p=posts.find(x=>x.date&&x.slug===h),v=p?'post':['blog','achievements'].includes(h)?h:'about';
+  for(const s of['about','blog','achievements','post'])$('v-'+s).hidden=s!==v;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(p?'blog':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(p)open(p);if(!first)scrollTo(0,0);first=false;
+}
+addEventListener('hashchange',route);route();
+
+
+}
+</script>
+<script>
+{
+const cv=document.getElementById('bgp'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let W=0,H=0,dpr=1,pts=[],col='#999',mouse=null,raf=0;
+const LINK=130,R=120;
+function colour(){col=getComputedStyle(cv).getPropertyValue('--dot').trim()||getComputedStyle(cv).color}
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(1.05*Math.min(90,Math.max(18,W*H/(W<600?24000:16000))));
+  while(pts.length<n)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.6});
+  pts.length=n;
+}
+function draw(){
+  cx.clearRect(0,0,W,H);cx.fillStyle=col;cx.strokeStyle=col;
+  for(const p of pts){
+    if(mouse){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)*(still.matches?R:6);p.x+=dx/d*f;p.y+=dy/d*f}}
+    if(!still.matches){p.x+=p.vx;p.y+=p.vy}
+    if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}
+    cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+  }
+  cx.lineWidth=1;
+  for(let i=0;i<pts.length;i++){const a=pts[i];
+    for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<LINK){cx.globalAlpha=(1-d/LINK)*.3;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  }
+  cx.globalAlpha=1;
+}
+function loop(){draw();raf=still.matches||document.hidden?0:requestAnimationFrame(loop)}
+function go(){if(!raf)loop()}
+addEventListener('resize',()=>{size();draw()});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY};if(still.matches)draw()}});
+document.addEventListener('pointerleave',()=>{mouse=null});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+still.addEventListener('change',go);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colour();draw()});
+new MutationObserver(()=>{colour();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+colour();size();go();
+}
+</script>
+</body>
+</html>
