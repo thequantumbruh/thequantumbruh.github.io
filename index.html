@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Temiloluwa Falade</title>
-<meta name="claude:search" content="A minimal personal site and blog for a computer engineering student who builds language models. Three tabs: About, Blog and Achievements. Blog posts and achievements are dated rows with softly coloured title boxes that can be filtered by category, set in a serif face on white or near-black, over a slowly drifting background of connected dots that move away from the mouse. Hovering a post draws a curved line to a short italic summary of it. Also called a developer blog, personal homepage or portfolio.">
+<meta name="claude:search" content="A minimal personal site and blog for a computer engineering student who builds language models. Three tabs: About, Blog and Achievements. Blog posts and achievements are dated rows with softly coloured title boxes that can be filtered by category, set in a serif face on white or near-black, over a slowly drifting background of connected dots and tiny floating specks that move away from the mouse. Hovering a post draws a curved line to a short italic summary of it. Also called a developer blog, personal homepage or portfolio.">
 <link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@ main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:48px 20px 80px}
 <body>
 <canvas id="bgp" aria-hidden="true"></canvas>
 <style>
-#bgp{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;--dot:light-dark(#b4b4bc,#7c7c84)}
+#bgp{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;color:light-dark(#27272a,#71717a);border-top-color:light-dark(#27272a,#a1a1aa)}
 header,main,footer{position:relative;z-index:1}header{z-index:3}
 header{position:relative;display:flex;justify-content:center;align-items:flex-start;height:96px;padding-top:28px}
 .me,.me:hover{position:absolute;left:2rem;top:30px;display:flex;align-items:center;gap:.55rem;font-size:19px;color:var(--soft);border:0;opacity:.9}.me:hover{opacity:1;color:var(--ink)}
@@ -208,29 +208,37 @@ addEventListener('hashchange',route);route();
 <script>
 {
 const cv=document.getElementById('bgp'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
-let W=0,H=0,dpr=1,pts=[],col='#999',mouse=null,raf=0;
-const LINK=130,R=120;
-function colour(){col=getComputedStyle(cv).getPropertyValue('--dot').trim()||getComputedStyle(cv).color}
+let W=0,H=0,dpr=1,pts=[],dust=[],col='#999',dcol='#aaa',mouse=null,raf=0,t=0;
+const LINK=130,R=120,DLINK=105;
+function colour(){const c=getComputedStyle(cv);col=c.color;dcol=c.borderTopColor||col}
 function size(){
   dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const n=Math.round(1.05*Math.min(90,Math.max(18,W*H/(W<600?24000:16000))));
   while(pts.length<n)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.6});
   pts.length=n;
+  // tiny floating specks: they never link to each other, only to the regular particles
+  const m=Math.round(Math.min(120,Math.max(24,W*H/(W<600?16000:11000))));
+  while(dust.length<m)dust.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:.55+Math.random()*.45,a:.45+Math.random()*.4,ph:Math.random()*7,f:.004+Math.random()*.006});
+  dust.length=m;
+}
+function move(p,w){
+  if(mouse){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)*(still.matches?R:6);p.x+=dx/d*f;p.y+=dy/d*f}}
+  if(!still.matches){p.x+=p.vx;p.y+=p.vy;if(w){p.x+=Math.sin(t*p.f+p.ph)*.15;p.y+=Math.cos(t*p.f*1.3+p.ph)*.15}}
+  if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}
 }
 function draw(){
-  cx.clearRect(0,0,W,H);cx.fillStyle=col;cx.strokeStyle=col;
-  for(const p of pts){
-    if(mouse){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)*(still.matches?R:6);p.x+=dx/d*f;p.y+=dy/d*f}}
-    if(!still.matches){p.x+=p.vx;p.y+=p.vy}
-    if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}
-    cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
-  }
+  t++;cx.clearRect(0,0,W,H);cx.fillStyle=col;cx.strokeStyle=col;
+  for(const p of pts){move(p,0);cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  cx.fillStyle=dcol;for(const p of dust){move(p,1);cx.globalAlpha=p.a;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
   cx.lineWidth=1;
   for(let i=0;i<pts.length;i++){const a=pts[i];
     for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
       if(d<LINK){cx.globalAlpha=(1-d/LINK)*.3;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
   }
+  cx.lineWidth=.6;
+  for(const a of dust)for(const b of pts){const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<DLINK){cx.globalAlpha=(1-d/DLINK)*.22;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
   cx.globalAlpha=1;
 }
 function loop(){draw();raf=still.matches||document.hidden?0:requestAnimationFrame(loop)}
